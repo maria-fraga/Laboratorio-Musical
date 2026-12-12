@@ -112,7 +112,7 @@ const ARTISTAS = [
 ];
 
 // Link do Google Forms para alunos mandarem o trabalho
-const LINK_ENVIAR_TRABALHO = 'https://forms.gle/COLE-O-LINK-AQUI';
+const LINK_ENVIAR_TRABALHO = 'https://forms.gle/w8PqRJmucqm941r58';
 
 // Nome que aparece na tela para cada área
 const NOMES_AREAS = {
@@ -121,12 +121,6 @@ const NOMES_AREAS = {
   danca: 'Dança',
   poesia: 'Poesia'
 };
-
-
-/* =========================================================
-   Daqui pra baixo é a parte que monta a página.
-   Não precisa mexer para atualizar o conteúdo.
-   ========================================================= */
 
 // Ícone de play (triângulo) em SVG
 function iconePlay(tamanho) {

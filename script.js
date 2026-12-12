@@ -26,7 +26,7 @@ const OFICINAS = [
     descricao: 'Respiração, afinação e presença de palco.',
     quando: '[DIA] · [HORÁRIO]',
     onde: 'Lab do Olhar',
-    link: 'https://forms.gle/COLE-O-LINK-AQUI'
+    link: 'https://forms.gle/j1i7wL8uNAXTFRN69'
   },
   {
     nome: 'Flauta doce',
