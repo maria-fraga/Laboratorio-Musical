@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório Musical</title>
+  <meta name="description" content="Oficinas, Almossom, Show de Talentos e exposições artísticas do Laboratório Musical.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="artistas.css">
+  <script src="script.js" defer></script>
+  <script src="artistas.js"></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a href="#" class="logo" aria-label="Laboratório Musical, início">
+        <span class="logo__barras" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="logo__nome">Lab. Musical</span>
+      </a>
+
+      <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#oficinas">Oficinas</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#artistas">Artistas</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#oficinas" class="botao botao--escuro">Inscreva-se</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero__texto">
+        <p class="rotulo">IFC Araquari · Oficinas e Eventos Culturais</p>
+        <h1>Arte e Perfórmance, <span class="destaque">feitos por nós.</span></h1>
+        <p class="hero__sub">O Laboratório Musical reúne oficinas, shows de talentos, Almossom e exposições artísticas. Tudo o que acontece no projeto, num lugar só.</p>
+        <div class="hero__botoes">
+          <a href="#oficinas" class="botao botao--escuro">Ver oficinas</a>
+          <a href="#eventos" class="botao botao--contorno">Próximos eventos</a>
+        </div>
+      </div>
+      <aside class="proximo" aria-label="Próximo evento" id="proximo-evento">
+        <div class="proximo__topo">
+          <span class="etiqueta">Próximo evento</span>
+          <span class="proximo__data" data-campo="data"></span>
+        </div>
+        <div class="equalizador" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h2 data-campo="nome"></h2>
+        <p class="proximo__desc" data-campo="descricao"></p>
+        <p class="proximo__info" data-campo="info"></p>
+        <a href="#" class="botao botao--claro" data-campo="link" target="_blank" rel="noopener">Quero me apresentar</a>
+      </aside>
+    </section>
+
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho">
+        <span>arte ✦ cultura ✦ criatividade ✦ performance ✦ expressão ✦ melodia ✦&nbsp;</span>
+        <span>arte ✦ cultura ✦ criatividade ✦ performance ✦ expressão ✦ melodia ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <section id="sobre" class="container secao sobre">
+      <div>
+        <p class="rotulo">Sobre</p>
+        <h2 class="titulo">Um laboratório pra experimentar, errar e subir no palco.</h2>
+      </div>
+      <div class="sobre__direita">
+        <p class="texto-grande">O projeto Laboratório Musical surgiu à muitos anos pela iniciativa da professora Jaqueline Herberts, com a ajuda de alunos de diversos cursos e fases do IFC, com o foco em favorecer cada vez mais os artistas do campi.</p>
+        <div class="numeros">
+          <div class="numero"><strong>10</strong><span>alunos participando</span></div>
+          <div class="numero"><strong>5</strong><span>oficinas ativas</span></div>
+          <div class="numero"><strong>20+</strong><span>eventos realizados</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oficinas" class="faixa-branca">
+      <div class="container secao">
+        <div class="secao__cabecalho">
+          <div>
+            <p class="rotulo">Oficinas</p>
+            <h2 class="titulo">Escolha a sua!</h2>
+          </div>
+          <p class="secao__nota">As inscrições são feitas pelo Google Forms. Vagas limitadas.</p>
+        </div>
+        <div class="cards" id="lista-oficinas"></div>
+      </div>
+    </section>
+
+    <section id="eventos" class="container secao">
+      <p class="rotulo">Eventos</p>
+      <h2 class="titulo titulo--espaco">O palco é de quem se inscreve.</h2>
+      <div class="eventos" id="lista-eventos"></div>
+    </section>
+
+    <section id="artistas" class="artistas">
+      <div class="container artistas__conteudo">
+        <div class="artistas__cabecalho">
+          <div>
+            <p class="rotulo artistas__rotulo">04 — Artistas</p>
+            <h2 class="titulo">Quem faz o Lab soar.</h2>
+            <p class="artistas__intro">Alunos que cantam, tocam, desenham, dançam e escrevem. Conheça o trabalho de cada um.</p>
+          </div>
+          <div class="filtros" role="group" aria-label="Filtrar por área">
+            <button class="filtro" data-area="todos" aria-pressed="true">Todos</button>
+            <button class="filtro" data-area="musica" aria-pressed="false">Música</button>
+            <button class="filtro" data-area="artes" aria-pressed="false">Artes visuais</button>
+            <button class="filtro" data-area="danca" aria-pressed="false">Dança</button>
+            <button class="filtro" data-area="poesia" aria-pressed="false">Poesia</button>
+          </div>
+        </div>
+        <article class="destaque-artista" id="destaque"></article>
+        <div class="grade-artistas" id="grade-artistas"></div>
+        <p class="grade-vazia" id="grade-vazia" hidden>Ainda não tem ninguém nessa área. Que tal ser o primeiro?</p>
+        <div class="chamada">
+          <div>
+            <h2>Você também cria?</h2>
+            <p>Mande seu trabalho e apareça aqui no site.</p>
+          </div>
+          <a href="#" class="botao botao--laranja" id="link-enviar-trabalho" target="_blank" rel="noopener">Enviar meu trabalho</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="galeria" class="container galeria">
+      <div class="secao__cabecalho">
+        <h2 class="titulo titulo--medio">Já rolou por aqui</h2>
+        <a href="#" class="link-forte">Ver todas as fotos</a>
+      </div>
+      <div class="galeria__grade">
+        <figure class="foto foto--grande">
+          <img src="" alt="Show de Talentos" loading="lazy">
+          <figcaption>Show de Talentos</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="" alt="Almossom" loading="lazy">
+          <figcaption>Almossom</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="" alt="Exposição artística" loading="lazy">
+          <figcaption>Exposição artística</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="artistas">
+      <div class="secao__cabecalho">
+        <p class="rotulo">Artistas</p>
+        <h2 class="titulo titulo--espaco">Quem faz o Lab soar.</h2>
+      </div>
+    </section>
+
+    <section id="feedback" class="container feedback-area">
+      <div class="feedback">
+        <div>
+          <p class="rotulo">Feedback</p>
+          <h2 class="titulo">Tem uma ideia? Conta pra gente.</h2>
+          <p class="feedback__texto">Sugira oficinas, avalie o último evento ou diga o que podia ser melhor. Dá pra responder de forma anônima.</p>
+        </div>
+        <a href="#" class="botao botao--escuro botao--grande" id="link-feedback" target="_blank" rel="noopener">Abrir formulário</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">
+      <div>
+        <p class="rodape__logo">Laboratório Musical</p>
+        <p class="rodape__local">Prof. Jaqueline Herberts, Artes · IFC Araquari.</p>
+      </div>
+      <div class="rodape__links">
+        <div>
+          <span>Redes</span>
+          <a href="https://www.instagram.com/labmusicalifc" target="_blank" rel="noopener">Instagram @labmusicalifc</a>
+        </div>
+        <div>
+          <span>Contato</span>
+          <a href="mailto:email@escola.com">[email@escola]</a>
+        </div>
+      </div>
+    </div>
+    <p class="container rodape__credito">Feito por alunos do Laboratório Musical · <span id="ano"></span></p>
+  </footer>
+
+</body>
+</html>

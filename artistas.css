@@ -1,0 +1,383 @@
+/* =========================================================
+   SEÇÃO DE ARTISTAS (fica no index.html, entre Eventos e Galeria)
+   Usa as variáveis de cor do style.css (--tinta, --creme, --destaque…)
+   ========================================================= */
+
+:root {
+  --cinza-escuro: #2A2930;   /* fundo das fotos no tema escuro */
+  --cinza-borda: #5A5760;    /* bordas no tema escuro */
+}
+
+/* ---------- Seção ---------- */
+.artistas { background: var(--tinta); color: var(--creme); }
+.artistas a { color: var(--creme); }
+
+.artistas__conteudo {
+  padding-top: 104px;
+  padding-bottom: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.artistas__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+.artistas__cabecalho > div:first-child { flex: 1 1 520px; min-width: 0; }
+.artistas__rotulo { color: var(--destaque); }
+.artistas__intro { margin-top: 20px; max-width: 520px; font-size: 19px; color: var(--texto-claro); }
+
+/* A galeria vem logo depois da seção escura: precisa de espaço em cima */
+.artistas + .galeria { padding-top: 104px; }
+
+/* ---------- Filtros ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+.filtro {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--cinza-borda);
+  background: transparent;
+  color: var(--creme);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.filtro:hover { border-color: var(--creme); }
+.filtro[aria-pressed="true"] { background: var(--creme); border-color: var(--creme); color: var(--tinta); }
+
+/* ---------- Botões extras ---------- */
+button.botao { font: inherit; font-weight: 600; cursor: pointer; }
+.botao--laranja { background: var(--destaque); border-color: var(--destaque); color: var(--tinta); }
+.artistas .botao--laranja { color: var(--tinta); }
+.botao--contorno-escuro { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+.botao--contorno-escuro:hover { background: var(--tinta); color: var(--creme); }
+
+.botao-play {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  border: 2px solid var(--tinta);
+  background: var(--destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.botao-play:hover { transform: scale(1.06); }
+
+/* ---------- Mídia (foto ou espaço vazio) ---------- */
+.midia {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--foto-fundo);
+  color: var(--texto-suave);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.midia img,
+.midia iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+.midia--escura { background: var(--cinza-escuro); color: var(--texto-claro); }
+
+/* ---------- Artista em destaque ---------- */
+.destaque-artista {
+  background: var(--creme);
+  color: var(--tinta);
+  border-radius: 32px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.destaque-artista[hidden] { display: none; }
+.destaque-artista a { color: var(--tinta); }
+.destaque-artista .botao--escuro { color: var(--creme); }
+
+.destaque-artista__midia { flex: 3 1 520px; min-width: 0; position: relative; }
+.destaque-artista__midia .midia { aspect-ratio: 16 / 10; }
+
+.destaque-artista__texto {
+  flex: 2 1 340px;
+  min-width: 0;
+  padding: 24px 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.destaque-artista__texto h2 { font-size: clamp(36px, 4vw, 48px); letter-spacing: -1.5px; }
+.destaque-artista__bio { color: var(--texto-suave); }
+.destaque-artista__botoes { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.selo {
+  align-self: flex-start;
+  background: var(--destaque);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--tinta);
+}
+
+.turma { margin-top: 10px; font-weight: 600; font-size: 16px; }
+
+/* Ficha (estilo, influências…) */
+.ficha {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  border-top: 1.5px solid var(--tinta);
+  padding-top: 18px;
+  font-size: 15px;
+}
+.ficha dt { color: var(--texto-suave); }
+.ficha dd { margin: 0; font-weight: 600; }
+
+/* ---------- Grade de artistas ---------- */
+.grade-artistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 32px 20px;
+}
+
+.card-artista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+}
+.card-artista[hidden] { display: none; }
+.card-artista .midia { aspect-ratio: 4 / 5; transition: transform .2s ease; }
+.card-artista:hover .midia { transform: translateY(-4px); }
+
+.card-artista__etiquetas {
+  position: absolute;
+  inset: 12px 12px auto 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 1;
+}
+.etiqueta-area {
+  background: var(--creme);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.etiqueta-video {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--destaque);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-artista h3 { font-size: 26px; letter-spacing: -0.5px; line-height: 1.1; }
+.card-artista__turma { margin-top: 4px; font-size: 14px; color: var(--texto-claro); }
+.card-artista__frase { font-size: 15px; color: var(--texto-claro); }
+
+/* O botão "Conhecer" parece um link */
+.card-artista__abrir {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--creme);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 32px;
+}
+
+.grade-vazia { color: var(--texto-claro); }
+
+/* ---------- Chamada ---------- */
+.chamada {
+  border: 2px solid var(--cinza-borda);
+  border-radius: 28px;
+  padding: 32px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.chamada h2 { font-size: 32px; letter-spacing: -1px; line-height: 1.1; }
+.chamada p { margin-top: 6px; color: var(--texto-claro); }
+
+/* =========================================================
+   JANELA DE PERFIL (<dialog>)
+   ========================================================= */
+.perfil {
+  width: min(1040px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 2px solid var(--tinta);
+  border-radius: 32px;
+  background: var(--creme);
+  color: var(--tinta);
+  overflow: auto;
+}
+.perfil::backdrop { background: rgba(23, 22, 28, 0.88); }
+.perfil a { color: var(--tinta); }
+.perfil .botao--escuro { color: var(--creme); }
+
+/* Animação de entrada */
+.perfil[open] { animation: aparecer .25s ease; }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.perfil__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 2px solid var(--tinta);
+}
+.perfil__area {
+  background: var(--destaque);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--tinta);
+}
+.perfil__fechar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.perfil__fechar:hover { background: var(--tinta); color: var(--creme); }
+
+.perfil__corpo { display: flex; flex-wrap: wrap; gap: 40px; padding: 32px; }
+
+.perfil__midias { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.perfil__principal { aspect-ratio: 16 / 10; }
+
+.perfil__miniaturas { display: flex; flex-wrap: wrap; gap: 12px; }
+.miniatura {
+  width: 112px;
+  height: 84px;
+  padding: 0;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.miniatura[aria-current="true"] { border-color: var(--tinta); }
+.miniatura .icone-play {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.perfil__texto { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.perfil__texto h2 { font-size: clamp(34px, 4vw, 48px); letter-spacing: -1.5px; }
+.perfil__turma { margin-top: 10px; font-weight: 600; font-size: 16px; }
+.perfil__bio { color: var(--texto-suave); }
+
+.perfil__frase {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 18px;
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.perfil__frase:empty { display: none; }
+.perfil .ficha { border-top: 0; padding-top: 0; }
+
+.perfil__rodape {
+  border-top: 2px solid var(--tinta);
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.perfil__apresentacoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.perfil__apresentacoes > span:first-child { color: var(--texto-suave); font-weight: 500; margin-right: 4px; }
+.pilula { border: 1.5px solid var(--tinta); padding: 4px 12px; border-radius: 999px; }
+.perfil__links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Trava a rolagem da página enquanto a janela está aberta */
+body:has(.perfil[open]) { overflow: hidden; }
+
+/* =========================================================
+   CELULAR E TABLET
+   ========================================================= */
+@media (max-width: 860px) {
+  .artistas__conteudo { padding-top: 72px; padding-bottom: 72px; gap: 40px; }
+  .artistas + .galeria { padding-top: 72px; }
+
+  .filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -24px; padding: 0 24px 4px; }
+  .filtro { flex: 0 0 auto; }
+
+  .destaque-artista { gap: 8px; }
+  .destaque-artista__texto { padding: 16px 8px 8px; }
+  .botao-play { width: 60px; height: 60px; left: 16px; bottom: 16px; }
+
+  .grade-artistas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .card-artista h3 { font-size: 20px; }
+  .card-artista__frase { display: none; }
+  .etiqueta-area, .etiqueta-video { font-size: 12px; padding: 3px 8px; }
+
+  .chamada { padding: 28px 24px; }
+  .chamada .botao { width: 100%; }
+
+  .perfil { width: 100%; max-width: 100%; max-height: 100%; height: 100%; border-radius: 0; border: 0; }
+  .perfil__corpo { padding: 20px; gap: 24px; }
+  .perfil__topo, .perfil__rodape { padding: 16px 20px; }
+  .miniatura { width: 76px; height: 60px; }
+  .ficha { grid-template-columns: 1fr 1fr; }
+}
