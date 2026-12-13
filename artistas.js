@@ -112,7 +112,7 @@ const ARTISTAS = [
 ];
 
 // Link do Google Forms para alunos mandarem o trabalho
-const LINK_ENVIAR_TRABALHO = 'https://forms.gle/w8PqRJmucqm941r58';
+const LINK_ENVIAR_TRABALHO = 'https://forms.gle/V7bycEZSMJGCPCF78';
 
 // Nome que aparece na tela para cada área
 const NOMES_AREAS = {
