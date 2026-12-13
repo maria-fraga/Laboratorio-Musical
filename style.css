@@ -380,8 +380,19 @@ img { max-width: 100%; display: block; }
 @media (max-width: 860px) {
   .menu-botao { display: flex; }
 
+  /* Menu fechado continua no DOM (display: flex) para poder animar:
+     visibility esconde de leitores de tela e do Tab depois da transição */
   .menu {
-    display: none;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    /* Fechar: os links somem primeiro, depois o painel sobe */
+    transition:
+      clip-path .35s cubic-bezier(.4, 0, .2, 1) .1s,
+      opacity .15s ease-in .3s,
+      visibility 0s linear .45s;
     position: absolute;
     top: 100%;
     left: 0;
@@ -394,7 +405,39 @@ img { max-width: 100%; display: block; }
     padding: 8px 24px 24px;
     font-size: 18px;
   }
-  .menu.aberto { display: flex; }
+  .menu.aberto {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    clip-path: inset(0 0 -20px 0);
+    transition:
+      clip-path .4s cubic-bezier(.2, .8, .2, 1),
+      opacity .2s ease-out,
+      visibility 0s;
+  }
+
+  /* Links entram um depois do outro */
+  .menu a {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease-out, transform .3s cubic-bezier(.2, .8, .2, 1), background .15s ease, color .15s ease;
+  }
+  /* Ao fechar, saem na ordem inversa (de baixo para cima) */
+  .menu:not(.aberto) a:nth-child(6) { transition-delay: 0s; }
+  .menu:not(.aberto) a:nth-child(5) { transition-delay: .03s; }
+  .menu:not(.aberto) a:nth-child(4) { transition-delay: .06s; }
+  .menu:not(.aberto) a:nth-child(3) { transition-delay: .09s; }
+  .menu:not(.aberto) a:nth-child(2) { transition-delay: .12s; }
+  .menu:not(.aberto) a:nth-child(1) { transition-delay: .15s; }
+  .menu.aberto a { opacity: 1; transform: none; }
+  .menu.aberto a:nth-child(1) { transition-delay: .05s; }
+  .menu.aberto a:nth-child(2) { transition-delay: .09s; }
+  .menu.aberto a:nth-child(3) { transition-delay: .13s; }
+  .menu.aberto a:nth-child(4) { transition-delay: .17s; }
+  .menu.aberto a:nth-child(5) { transition-delay: .21s; }
+  .menu.aberto a:nth-child(6) { transition-delay: .25s; }
+  .menu.aberto .botao:hover { transform: none; }
+
   .menu a:not(.botao) { padding: 14px 0; border-bottom: 1px solid #d8d2c4; }
   .menu .botao { margin-top: 16px; padding: 14px; }
 
