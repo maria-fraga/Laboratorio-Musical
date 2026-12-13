@@ -28,7 +28,6 @@
   gap: 32px;
 }
 .artistas__cabecalho > div:first-child { flex: 1 1 520px; min-width: 0; }
-.artistas__rotulo { color: var(--destaque); }
 .artistas__intro { margin-top: 20px; max-width: 520px; font-size: 19px; color: var(--texto-claro); }
 
 /* A galeria vem logo depois da seção escura: precisa de espaço em cima */
