@@ -15,22 +15,22 @@
 
 const ARTISTAS = [
   {
-    nome: '[Nome do artista]',
-    turma: '[Turma]',
-    area: 'musica',
-    especialidade: 'Voz e violão',
+    nome: 'Nicolas Stephan Palioto',
+    turma: '2info2',
+    area: 'artes',
+    especialidade: 'desenho',
     frase: '[Uma frase sobre o trabalho.]',
     bio: '[Bio completa: como começou, o que gosta de criar, o que quer fazer a seguir.]',
     citacao: '[Uma frase do artista sobre o que a arte significa pra ele.]',
     estilo: '[MPB, indie…]',
     influencias: '[Artistas que inspiram]',
     desde: '[Ano]',
-    apresentacoes: ['Almossom [mês/ano]', 'Show de Talentos [ano]'],
+    apresentacoes: null,
     foto: '',
     fotos: [],
     video: '',
     instagram: 'https://instagram.com/',
-    link: { texto: 'Ouvir no YouTube', url: 'https://youtube.com/' },
+    link: null,
     destaque: true
   },
   {
